@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำนวณภาษีเงินได้บุคคลธรรมดา 2568</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 900px;
+        }
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="container glass-card mx-auto p-8 rounded-2xl shadow-lg border border-gray-200">
+        <h1 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-2">คำนวณภาษีสำหรับผู้ค้าออนไลน์ 2568</h1>
+        <p class="text-center text-gray-500 mb-8">เงินได้พึงประเมินตามมาตรา 40(8)</p>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- ส่วนที่ 1: การคำนวณรายได้ -->
+            <div class="p-6 bg-white rounded-xl shadow-md">
+                <h2 class="text-xl md:text-2xl font-semibold mb-4 text-gray-700">ส่วนที่ 1: เงินได้และค่าใช้จ่าย</h2>
+                
+                <div class="mb-4">
+                    <label for="income" class="block text-sm font-medium text-gray-700 mb-1">1. รายได้รวมทั้งปี (บาท)</label>
+                    <input type="number" id="income" placeholder="0" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">แบ่งสัดส่วนรายได้</label>
+                    <div class="flex items-center space-x-4">
+                        <div>
+                            <label for="userIncomePercentage" class="text-gray-700 text-sm">เงินได้ของผู้มีเงินได้</label>
+                            <div class="relative mt-1 rounded-md shadow-sm">
+                                <input type="number" id="userIncomePercentage" value="100" class="w-20 p-2.5 border border-gray-300 rounded-lg text-right" min="0" max="100">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                    <span class="text-gray-500">%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="spouseIncomePercentage" class="text-gray-700 text-sm">ของคู่สมรส</label>
+                            <div class="relative mt-1 rounded-md shadow-sm">
+                                <input type="number" id="spouseIncomePercentage" value="0" class="w-20 p-2.5 border border-gray-300 rounded-lg text-right" min="0" max="100" readonly>
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                    <span class="text-gray-500">%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">การหักค่าใช้จ่าย</label>
+                    <div class="flex items-center space-x-4">
+                        <label class="inline-flex items-center">
+                            <input type="checkbox" id="expense60Percent" class="form-checkbox h-4 w-4 text-indigo-600 rounded focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                            <span class="ml-2 text-gray-700">หักเหมา 60%</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="checkbox" id="expenseActual" class="form-checkbox h-4 w-4 text-indigo-600 rounded focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                            <span class="ml-2 text-gray-700">หักตามจริง</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Expense details for actual deduction -->
+                <div id="actualExpenseDetails" class="hidden space-y-4 p-4 mt-4 bg-gray-50 rounded-lg">
+                    <div class="flex flex-col space-y-2">
+                        <label class="font-medium text-sm text-gray-700">ก. ต้นทุนสินค้าที่ขาย/บริการ</label>
+                        <div>
+                            <label for="inventoryStart" class="block text-xs text-gray-600 mb-1">1. สินค้าคงเหลือต้นปี</label>
+                            <input type="number" id="inventoryStart" placeholder="0" class="w-full p-2 border border-gray-300 rounded-lg text-right text-sm">
+                        </div>
+                        <div>
+                            <label for="purchases" class="block text-xs text-gray-600 mb-1">2. บวก ซื้อสินค้าในระหว่างปี</label>
+                            <input type="number" id="purchases" placeholder="0" class="w-full p-2 border border-gray-300 rounded-lg text-right text-sm">
+                        </div>
+                        <div>
+                            <label for="inventoryEnd" class="block text-xs text-gray-600 mb-1">3. หัก สินค้าคงเหลือปลายปี</label>
+                            <input type="number" id="inventoryEnd" placeholder="0" class="w-full p-2 border border-gray-300 rounded-lg text-right text-sm">
+                        </div>
+                        <div class="flex justify-between items-center text-gray-700 text-sm font-semibold mt-2 pt-2 border-t">
+                            <span>รวมต้นทุน (ก.)</span>
+                            <span id="totalCost" class="text-indigo-600">0 บาท</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col space-y-2">
+                        <label class="font-medium text-sm text-gray-700">ข. ค่าใช้จ่ายอื่นๆ</label>
+                        <div>
+                            <label for="payroll" class="block text-xs text-gray-600 mb-1">1. เงินเดือน/ค่าจ้าง</label>
+                            <input type="number" id="payroll" placeholder="0" class="w-full p-2 border border-gray-300 rounded-lg text-right text-sm">
+                        </div>
+                        <div>
+                            <label for="otherExpense1" class="block text-xs text-gray-600 mb-1">2. อื่นๆ</label>
+                            <input type="number" id="otherExpense1" placeholder="0" class="w-full p-2 border border-gray-300 rounded-lg text-right text-sm">
+                        </div>
+                        <div>
+                            <label for="otherExpense2" class="block text-xs text-gray-600 mb-1">3. อื่นๆ</label>
+                            <input type="number" id="otherExpense2" placeholder="0" class="w-full p-2 border border-gray-300 rounded-lg text-right text-sm">
+                        </div>
+                        <div class="flex justify-between items-center text-gray-700 text-sm font-semibold mt-2 pt-2 border-t">
+                            <span>รวมค่าใช้จ่าย (ข.)</span>
+                            <span id="totalOtherExpense" class="text-indigo-600">0 บาท</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-gray-700 text-sm font-semibold mt-4 pt-4 border-t-2 border-dashed">
+                        <span>รวมค่าใช้จ่ายทั้งสิ้น (ก. + ข.)</span>
+                        <span id="totalActualExpense" class="text-indigo-600">0 บาท</span>
+                    </div>
+                </div>
+
+                <!-- Added content from image -->
+                <div class="space-y-4 p-4 mt-4 bg-gray-50 rounded-lg">
+                    <h3 class="text-base font-semibold text-gray-700">เงินได้อื่นๆ</h3>
+                    <div class="flex flex-col space-y-2">
+                        <label class="font-medium text-sm text-gray-700">2. เงินส่วนแบ่งของกำไรจากกองทุนรวม</label>
+                        <input type="number" id="mutualFundIncome" placeholder="0" class="w-full p-2 border border-gray-300 rounded-lg text-right text-sm">
+                    </div>
+                    <div class="flex flex-col space-y-2">
+                        <label class="font-medium text-sm text-gray-700">3. เงินได้จากการขายอสังหาริมทรัพย์</label>
+                        <div class="flex items-center space-x-2">
+                            <label class="flex items-center text-sm">
+                                <input type="radio" name="realEstateDeductionType" value="legacy" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">เป็นมรดก</span>
+                            </label>
+                            <label class="flex items-center text-sm">
+                                <input type="radio" name="realEstateDeductionType" value="trade" class="form-radio h-4 w-4 text-indigo-600">
+                                <span class="ml-2 text-gray-700">มีเจตนาค้า</span>
+                            </label>
+                        </div>
+                        <div id="realEstateLegacyDetails" class="hidden">
+                            <label for="realEstateLegacyIncome" class="block text-xs text-gray-600 mb-1">เงินได้ (หักค่าใช้จ่ายร้อยละ 50)</label>
+                            <input type="number" id="realEstateLegacyIncome" placeholder="0" class="w-full p-2 border border-gray-300 rounded-lg text-right text-sm">
+                        </div>
+                        <div id="realEstateTradeDetails" class="hidden space-y-2">
+                            <div class="flex items-center space-x-2">
+                                <label class="flex-grow text-xs text-gray-600">หักค่าใช้จ่าย</label>
+                                <label class="flex items-center text-xs">
+                                    <input type="radio" name="realEstateTradeDeduction" value="percentage" class="form-radio h-4 w-4 text-indigo-600">
+                                    <span class="ml-1 text-gray-700">ร้อยละ</span>
+                                </label>
+                                <input type="number" id="realEstateTradePercentage" placeholder="0" class="w-16 p-1 border border-gray-300 rounded-lg text-right text-xs">
+                                <label class="flex items-center text-xs">
+                                    <input type="radio" name="realEstateTradeDeduction" value="actual" class="form-radio h-4 w-4 text-indigo-600">
+                                    <span class="ml-1 text-gray-700">จริง</span>
+                                </label>
+                                <input type="number" id="realEstateTradeActual" placeholder="0" class="w-16 p-1 border border-gray-300 rounded-lg text-right text-xs">
+                            </div>
+                            <div>
+                                <label for="realEstateTradeYear" class="block text-xs text-gray-600 mb-1">จำนวนปีที่ถือครอง</label>
+                                <input type="number" id="realEstateTradeYear" placeholder="0" class="w-full p-2 border border-gray-300 rounded-lg text-right text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t pt-4 mt-4">
+                    <div class="flex justify-between items-center text-gray-700 font-semibold">
+                        <span class="text-base md:text-lg">เงินได้หลังหักค่าใช้จ่าย</span>
+                        <span id="netIncomeAfterExpense" class="text-lg md:text-xl text-indigo-600">0 บาท</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ส่วนที่ 2: ค่าลดหย่อน -->
+            <div class="p-6 bg-white rounded-xl shadow-md">
+                <h2 class="text-xl md:text-2xl font-semibold mb-4 text-gray-700">ส่วนที่ 2: ค่าลดหย่อน</h2>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm md:text-base font-medium text-gray-700">1. ผู้มีเงินได้</label>
+                        <span id="personalAllowanceDisplay" class="w-32 p-1.5 bg-gray-100 rounded-lg text-right border border-gray-300">0 บาท</span>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm md:text-base font-medium text-gray-700">2. คู่สมรส (ยื่นรวมกัน)</label>
+                        <input type="checkbox" id="spouseAllowanceCheckbox" class="form-checkbox h-4 w-4 text-indigo-600 rounded">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label for="maternityCare" class="text-sm md:text-base font-medium text-gray-700">3. ค่าฝากครรภ์-คลอดบุตร (ไม่เกิน 60,000)</label>
+                        <input type="number" id="maternityCare" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <label for="childCount" class="text-sm md:text-base font-medium text-gray-700">4. ค่าอุปการะบุตร (30,000 บาท/คน)</label>
+                        <input type="number" id="childCount" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label for="parentCount" class="text-sm md:text-base font-medium text-gray-700">5. ค่าอุปการะบิดามารดา (30,000 บาท/คน)</label>
+                        <input type="number" id="parentCount" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <label for="disabledPersonCount" class="text-sm md:text-base font-medium text-gray-700">6. อุปการะคนพิการ-ทุพพลภาพ (60,000 บาท/คน)</label>
+                        <input type="number" id="disabledPersonCount" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <label for="parentHealthInsurance" class="text-sm md:text-base font-medium text-gray-700">7. เบี้ยประกันสุขภาพบิดามารดา</label>
+                        <input type="number" id="parentHealthInsurance" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label for="lifeInsurance" class="text-sm md:text-base font-medium text-gray-700">8. เบี้ยประกันชีวิต</label>
+                        <input type="number" id="lifeInsurance" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+
+                    <!-- New input based on the image: Pension Life Insurance -->
+                    <div class="flex items-center justify-between">
+                        <label for="pensionInsurance" class="text-sm md:text-base font-medium text-gray-700">เบี้ยประกันชีวิตแบบบำนาญ</label>
+                        <input type="number" id="pensionInsurance" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+
+                    <!-- New input based on the image: Provident Fund -->
+                    <div class="flex items-center justify-between">
+                        <label for="providentFund" class="text-sm md:text-base font-medium text-gray-700">9. เงินสะสมกองทุนสำรองเลี้ยงชีพ (ไม่เกิน 10,000)</label>
+                        <input type="number" id="providentFund" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label for="nationalSavingsFund" class="text-sm md:text-base font-medium text-gray-700">10. กองทุนการออมแห่งชาติ</label>
+                        <input type="number" id="nationalSavingsFund" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+
+                    <!-- New input based on the image: SSF -->
+                    <div class="flex items-center justify-between">
+                        <label for="ssf" class="text-sm md:text-base font-medium text-gray-700">11. กองทุนรวมเพื่อการออม (SSF)</label>
+                        <input type="number" id="ssf" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label for="housingLoanInterest" class="text-sm md:text-base font-medium text-gray-700">12. ดอกเบี้ยเงินกู้ยืมเพื่อที่อยู่อาศัย</label>
+                        <input type="number" id="housingLoanInterest" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label for="socialSecurity" class="text-sm md:text-base font-medium text-gray-700">13. เงินสมทบกองทุนประกันสังคม (ไม่เกิน 9,000)</label>
+                        <input type="number" id="socialSecurity" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label for="cctv" class="text-sm md:text-base font-medium text-gray-700">14. ค่าซื้อและติดตั้ง CCTV</label>
+                        <input type="number" id="cctv" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label for="domesticTravel" class="text-sm md:text-base font-medium text-gray-700">15. ค่าเดินทางท่องเที่ยวในประเทศ (ไม่เกิน 15,000)</label>
+                        <input type="number" id="domesticTravel" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label for="easyEReceipt" class="text-sm md:text-base font-medium text-gray-700">16. ค่าซื้อสินค้า/บริการ (Easy E-Receipt) (ไม่เกิน 50,000)</label>
+                        <input type="number" id="easyEReceipt" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+
+                    <!-- New input based on the image: OTOP -->
+                    <div class="flex items-center justify-between">
+                        <label for="otop" class="text-sm md:text-base font-medium text-gray-700">17. ค่าซื้อสินค้า OTOP</label>
+                        <input type="number" id="otop" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+
+                    <!-- New inputs for donations based on the image -->
+                    <div class="flex items-center justify-between">
+                        <label for="educationDonation" class="text-sm md:text-base font-medium text-gray-700">18. เงินบริจาคเพื่อการศึกษา (2 เท่า ไม่เกิน 10% ของเงินได้)</label>
+                        <input type="number" id="educationDonation" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label for="generalDonation" class="text-sm md:text-base font-medium text-gray-700">19. เงินบริจาคทั่วไป (ไม่เกิน 10% ของเงินได้)</label>
+                        <input type="number" id="generalDonation" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+                </div>
+                
+                <div class="border-t pt-4 mt-4">
+                    <div class="flex justify-between items-center text-gray-700 font-semibold">
+                        <span class="text-base md:text-lg">รวมค่าลดหย่อน</span>
+                        <span id="totalDeductions" class="text-lg md:text-xl text-indigo-600">0 บาท</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ส่วนที่ 3: สรุปผลการคำนวณและชำระภาษี -->
+            <div class="md:col-span-2 p-6 bg-white rounded-xl shadow-md">
+                <h2 class="text-xl md:text-2xl font-semibold mb-4 text-gray-700">ส่วนที่ 3: สรุปผลการคำนวณภาษี</h2>
+
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center text-gray-700">
+                        <span class="text-sm md:text-base font-medium">เงินได้หลังหักค่าใช้จ่าย</span>
+                        <span id="netIncomeAfterExpenseSummary" class="text-base md:text-lg font-semibold text-gray-800">0 บาท</span>
+                    </div>
+                    <div class="flex justify-between items-center text-gray-700">
+                        <span class="text-sm md:text-base font-medium">- หักค่าลดหย่อน</span>
+                        <span id="totalDeductionsSummary" class="text-base md:text-lg font-semibold text-gray-800">0 บาท</span>
+                    </div>
+                    <div class="flex justify-between items-center text-gray-700 border-b pb-2">
+                        <span class="text-sm md:text-base font-medium">= เงินได้สุทธิก่อนหักเงินบริจาค</span>
+                        <span id="netIncomeBeforeDonation" class="text-base md:text-lg font-semibold text-gray-800">0 บาท</span>
+                    </div>
+                    <div class="flex justify-between items-center text-gray-700">
+                        <span class="text-sm md:text-base font-medium">- หักเงินบริจาคเพื่อการศึกษา (2 เท่า)</span>
+                        <span id="educationDonationDeduction" class="text-base md:text-lg font-semibold text-gray-800">0 บาท</span>
+                    </div>
+                    <div class="flex justify-between items-center text-gray-700 border-b pb-2">
+                        <span class="text-sm md:text-base font-medium">- หักเงินบริจาคทั่วไป</span>
+                        <span id="generalDonationDeduction" class="text-base md:text-lg font-semibold text-gray-800">0 บาท</span>
+                    </div>
+                    <div class="flex justify-between items-center text-gray-700">
+                        <span class="text-sm md:text-base font-bold">เงินได้สุทธิ</span>
+                        <span id="netIncome" class="text-base md:text-lg font-bold text-gray-800">0 บาท</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center text-gray-700">
+                        <span class="text-sm md:text-base font-bold">ภาษีคำนวณจากเงินได้สุทธิ</span>
+                        <span id="taxFromNetIncome" class="text-base md:text-lg font-bold text-red-500">0 บาท</span>
+                    </div>
+                    <div class="flex justify-between items-center text-gray-700">
+                        <label for="withholdingTax" class="text-sm md:text-base font-medium">ภาษีหัก ณ ที่จ่าย</label>
+                        <input type="number" id="withholdingTax" placeholder="0" class="w-32 p-1.5 border border-gray-300 rounded-lg text-right">
+                    </div>
+                    <div class="flex justify-between items-center text-gray-700 border-t pt-2">
+                        <span class="text-sm md:text-base font-bold">ภาษีที่ต้องชำระ (ชำระเพิ่ม/ขอคืน)</span>
+                        <span id="finalTax" class="text-base md:text-lg font-bold text-red-500">0 บาท</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h3 class="text-sm md:text-base font-semibold text-gray-700 mb-2">อัตราภาษีเงินได้บุคคลธรรมดา</h3>
+                    <ul class="text-xs md:text-sm text-gray-600 leading-relaxed">
+                        <li>ส่วนที่ 0 - 150,000 บาท: ยกเว้นภาษี</li>
+                        <li>ส่วนที่ 150,001 - 300,000 บาท: ภาษี 5%</li>
+                        <li>ส่วนที่ 300,001 - 500,000 บาท: ภาษี 10%</li>
+                        <li>ส่วนที่ 500,001 - 750,000 บาท: ภาษี 15%</li>
+                        <li>ส่วนที่ 750,001 - 1,000,000 บาท: ภาษี 20%</li>
+                        <li>ส่วนที่ 1,000,001 - 2,000,000 บาท: ภาษี 25%</li>
+                        <li>ส่วนที่ 2,000,001 - 5,000,000 บาท: ภาษี 30%</li>
+                        <li>ส่วนที่เกิน 5,000,000 บาท: ภาษี 35%</li>
+                    </ul>
+                </div>
+
+                <p class="text-xs text-center text-gray-400 mt-6">
+                    หมายเหตุ: การคำนวณนี้เป็นเพียงการประมาณการเบื้องต้นเท่านั้น โปรดตรวจสอบข้อมูลกับกรมสรรพากรเพื่อความถูกต้อง
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const incomeInput = document.getElementById('income');
+            const userIncomePercentageInput = document.getElementById('userIncomePercentage');
+            const spouseIncomePercentageInput = document.getElementById('spouseIncomePercentage');
+            const expense60PercentCheckbox = document.getElementById('expense60Percent');
+            const expenseActualCheckbox = document.getElementById('expenseActual');
+            const actualExpenseDetailsDiv = document.getElementById('actualExpenseDetails');
+            const inventoryStartInput = document.getElementById('inventoryStart');
+            const purchasesInput = document.getElementById('purchases');
+            const inventoryEndInput = document.getElementById('inventoryEnd');
+            const totalCostSpan = document.getElementById('totalCost');
+            const payrollInput = document.getElementById('payroll');
+            const otherExpense1Input = document.getElementById('otherExpense1');
+            const otherExpense2Input = document.getElementById('otherExpense2');
+            const totalOtherExpenseSpan = document.getElementById('totalOtherExpense');
+            const totalActualExpenseSpan = document.getElementById('totalActualExpense');
+            const netIncomeAfterExpenseSpan = document.getElementById('netIncomeAfterExpense');
+            const totalDeductionsSpan = document.getElementById('totalDeductions');
+            const netIncomeSpan = document.getElementById('netIncome');
+            const taxFromNetIncomeSpan = document.getElementById('taxFromNetIncome');
+            const withholdingTaxInput = document.getElementById('withholdingTax');
+            const finalTaxSpan = document.getElementById('finalTax');
+            const mutualFundIncomeInput = document.getElementById('mutualFundIncome');
+            const realEstateLegacyRadio = document.querySelector('input[name="realEstateDeductionType"][value="legacy"]');
+            const realEstateTradeRadio = document.querySelector('input[name="realEstateDeductionType"][value="trade"]');
+            const realEstateLegacyDetailsDiv = document.getElementById('realEstateLegacyDetails');
+            const realEstateTradeDetailsDiv = document.getElementById('realEstateTradeDetails');
+            const realEstateLegacyIncomeInput = document.getElementById('realEstateLegacyIncome');
+            const realEstateTradePercentageRadio = document.querySelector('input[name="realEstateTradeDeduction"][value="percentage"]');
+            const realEstateTradeActualRadio = document.querySelector('input[name="realEstateTradeDeduction"][value="actual"]');
+            const realEstateTradePercentageInput = document.getElementById('realEstateTradePercentage');
+            const realEstateTradeActualInput = document.getElementById('realEstateTradeActual');
+            const realEstateTradeYearInput = document.getElementById('realEstateTradeYear');
+
+            // Deduction elements
+            const personalAllowanceDisplay = document.getElementById('personalAllowanceDisplay');
+            const spouseAllowanceCheckbox = document.getElementById('spouseAllowanceCheckbox');
+            const maternityCareInput = document.getElementById('maternityCare');
+            const childCountInput = document.getElementById('childCount');
+            const parentCountInput = document.getElementById('parentCount');
+            const disabledPersonCountInput = document.getElementById('disabledPersonCount');
+            const parentHealthInsuranceInput = document.getElementById('parentHealthInsurance');
+            const lifeInsuranceInput = document.getElementById('lifeInsurance');
+            const pensionInsuranceInput = document.getElementById('pensionInsurance');
+            const providentFundInput = document.getElementById('providentFund');
+            const nationalSavingsFundInput = document.getElementById('nationalSavingsFund');
+            const sSFInput = document.getElementById('ssf');
+            const housingLoanInterestInput = document.getElementById('housingLoanInterest');
+            const socialSecurityInput = document.getElementById('socialSecurity');
+            const cctvInput = document.getElementById('cctv');
+            const domesticTravelInput = document.getElementById('domesticTravel');
+            const easyEReceiptInput = document.getElementById('easyEReceipt');
+            const otopInput = document.getElementById('otop');
+            const educationDonationInput = document.getElementById('educationDonation');
+            const generalDonationInput = document.getElementById('generalDonation');
+
+            // Summary elements
+            const netIncomeAfterExpenseSummarySpan = document.getElementById('netIncomeAfterExpenseSummary');
+            const totalDeductionsSummarySpan = document.getElementById('totalDeductionsSummary');
+            const netIncomeBeforeDonationSpan = document.getElementById('netIncomeBeforeDonation');
+            const educationDonationDeductionSpan = document.getElementById('educationDonationDeduction');
+            const generalDonationDeductionSpan = document.getElementById('generalDonationDeduction');
+
+            // Fixed allowances based on Thai tax law
+            const personalAllowance = 60000;
+            const spouseAllowance = 60000;
+            const childAllowancePerPerson = 30000;
+            const parentAllowancePerPerson = 30000;
+            const disabledPersonAllowancePerPerson = 60000;
+            const maxMaternityCare = 60000;
+            const maxSocialSecurity = 9000;
+            const maxDomesticTravel = 15000;
+            const maxEasyEReceipt = 50000;
+            const maxProvidentFund = 10000;
+
+            const inputs = document.querySelectorAll('input[type="number"], input[type="checkbox"], input[type="radio"]');
+            
+            // Function to format number with comma and 'บาท'
+            const formatNumber = (num) => {
+                return num.toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' บาท';
+            };
+
+            // Function to calculate and update all values
+            const calculateAll = () => {
+                // Get all input values and parse them as numbers, default to 0 if empty
+                const income = parseFloat(incomeInput.value) || 0;
+                let maternityCare = parseFloat(maternityCareInput.value) || 0;
+                let childCount = parseFloat(childCountInput.value) || 0;
+                let parentCount = parseFloat(parentCountInput.value) || 0;
+                let disabledPersonCount = parseFloat(disabledPersonCountInput.value) || 0;
+                let parentHealthInsurance = parseFloat(parentHealthInsuranceInput.value) || 0;
+                let lifeInsurance = parseFloat(lifeInsuranceInput.value) || 0;
+                let pensionInsurance = parseFloat(pensionInsuranceInput.value) || 0;
+                let providentFund = parseFloat(providentFundInput.value) || 0;
+                let nationalSavingsFund = parseFloat(nationalSavingsFundInput.value) || 0;
+                let sSF = parseFloat(sSFInput.value) || 0;
+                let housingLoanInterest = parseFloat(housingLoanInterestInput.value) || 0;
+                let socialSecurity = parseFloat(socialSecurityInput.value) || 0;
+                let cctv = parseFloat(cctvInput.value) || 0;
+                let domesticTravel = parseFloat(domesticTravelInput.value) || 0;
+                let easyEReceipt = parseFloat(easyEReceiptInput.value) || 0;
+                let otop = parseFloat(otopInput.value) || 0;
+                const educationDonation = parseFloat(educationDonationInput.value) || 0;
+                const generalDonation = parseFloat(generalDonationInput.value) || 0;
+                const withholdingTax = parseFloat(withholdingTaxInput.value) || 0;
+                
+                // Apply max limits for certain deductions
+                maternityCare = Math.min(maternityCare, maxMaternityCare);
+                socialSecurity = Math.min(socialSecurity, maxSocialSecurity);
+                domesticTravel = Math.min(domesticTravel, maxDomesticTravel);
+                easyEReceipt = Math.min(easyEReceipt, maxEasyEReceipt);
+                providentFund = Math.min(providentFund, maxProvidentFund);
+                
+                // Calculate personal and spouse allowance based on filing status
+                let personalDeduction = personalAllowance;
+                let spouseDeduction = 0;
+                if (spouseAllowanceCheckbox.checked) {
+                    personalDeduction = personalAllowance; 
+                    spouseDeduction = spouseAllowance;
+                }
+                personalAllowanceDisplay.textContent = formatNumber(personalDeduction);
+
+                const totalChildAllowance = childCount * childAllowancePerPerson;
+                const totalParentAllowance = parentCount * parentAllowancePerPerson;
+                const totalDisabledPersonAllowance = disabledPersonCount * disabledPersonAllowancePerPerson;
+
+                // Calculate Net Income After Expense (ส่วนที่ 1)
+                let expense = 0;
+                if (expense60PercentCheckbox.checked) {
+                    expense = Math.min(income * 0.6, 60000);
+                } else if (expenseActualCheckbox.checked) {
+                    const inventoryStart = parseFloat(inventoryStartInput.value) || 0;
+                    const purchases = parseFloat(purchasesInput.value) || 0;
+                    const inventoryEnd = parseFloat(inventoryEndInput.value) || 0;
+                    const payroll = parseFloat(payrollInput.value) || 0;
+                    const otherExpense1 = parseFloat(otherExpense1Input.value) || 0;
+                    const otherExpense2 = parseFloat(otherExpense2Input.value) || 0;
+
+                    const totalCost = inventoryStart + purchases - inventoryEnd;
+                    const totalOtherExpense = payroll + otherExpense1 + otherExpense2;
+                    expense = totalCost + totalOtherExpense;
+
+                    totalCostSpan.textContent = formatNumber(totalCost);
+                    totalOtherExpenseSpan.textContent = formatNumber(totalOtherExpense);
+                    totalActualExpenseSpan.textContent = formatNumber(expense);
+                }
+                let netIncomeAfterExpense = Math.max(0, income - expense);
+                
+                const mutualFundIncome = parseFloat(mutualFundIncomeInput.value) || 0;
+                netIncomeAfterExpense += mutualFundIncome;
+                
+                // Real estate income logic
+                if (realEstateLegacyRadio.checked) {
+                    const realEstateLegacyIncome = parseFloat(realEstateLegacyIncomeInput.value) || 0;
+                    netIncomeAfterExpense += realEstateLegacyIncome * 0.5;
+                } else if (realEstateTradeRadio.checked) {
+                    let realEstateIncome = 0; // Requires a new input field for the total income from real estate trade
+                    let realEstateDeduction = 0;
+                    if (realEstateTradePercentageRadio.checked) {
+                        const deductionPercentage = parseFloat(realEstateTradePercentageInput.value) || 0;
+                        realEstateDeduction = realEstateIncome * (deductionPercentage / 100);
+                    } else if (realEstateTradeActualRadio.checked) {
+                        realEstateDeduction = parseFloat(realEstateTradeActualInput.value) || 0;
+                    }
+                    const realEstateNetIncome = realEstateIncome - realEstateDeduction;
+                    netIncomeAfterExpense += realEstateNetIncome;
+                }
+                
+                netIncomeAfterExpenseSpan.textContent = formatNumber(netIncomeAfterExpense);
+                netIncomeAfterExpenseSummarySpan.textContent = formatNumber(netIncomeAfterExpense);
+
+                // Calculate Total Deductions (ส่วนที่ 2)
+                const totalDeductions = personalDeduction + spouseDeduction + maternityCare + totalChildAllowance +
+                                       totalParentAllowance + totalDisabledPersonAllowance + parentHealthInsurance +
+                                       lifeInsurance + pensionInsurance + providentFund + nationalSavingsFund + sSF +
+                                       housingLoanInterest + socialSecurity + cctv + domesticTravel + easyEReceipt + otop;
+                totalDeductionsSpan.textContent = formatNumber(totalDeductions);
+                totalDeductionsSummarySpan.textContent = formatNumber(totalDeductions);
+
+                // Calculate Net Income Before Donation
+                const netIncomeBeforeDonation = Math.max(0, netIncomeAfterExpense - totalDeductions);
+                netIncomeBeforeDonationSpan.textContent = formatNumber(netIncomeBeforeDonation);
+
+                // Calculate Donation Deductions
+                const maxDonationDeduction = netIncomeBeforeDonation * 0.1;
+                const educationDeduction = Math.min(educationDonation * 2, maxDonationDeduction);
+                const generalDeduction = Math.min(generalDonation, maxDonationDeduction - educationDeduction);
+
+                educationDonationDeductionSpan.textContent = formatNumber(educationDeduction);
+                generalDonationDeductionSpan.textContent = formatNumber(generalDeduction);
+
+                // Calculate Net Income (เงินได้สุทธิ)
+                const netIncome = Math.max(0, netIncomeBeforeDonation - educationDeduction - generalDeduction);
+                netIncomeSpan.textContent = formatNumber(netIncome);
+
+                // Calculate Tax Payable (ส่วนที่ 3) using progressive tax rates
+                let tax = 0;
+                let remainingIncome = netIncome;
+
+                const taxBands = [
+                    { min: 0, max: 150000, rate: 0.00 },
+                    { min: 150001, max: 300000, rate: 0.05 },
+                    { min: 300001, max: 500000, rate: 0.10 },
+                    { min: 500001, max: 750000, rate: 0.15 },
+                    { min: 750001, max: 1000000, rate: 0.20 },
+                    { min: 1000001, max: 2000000, rate: 0.25 },
+                    { min: 2000001, max: 5000000, rate: 0.30 },
+                    { min: 5000001, max: Infinity, rate: 0.35 }
+                ];
+                
+                for (const band of taxBands) {
+                    if (remainingIncome > band.min) {
+                        const taxableAmountInBand = Math.min(remainingIncome, band.max - band.min + 1) - 1; // Correct calculation for each band
+                        if (taxableAmountInBand > 0) {
+                            tax += (taxableAmountInBand * band.rate);
+                        }
+                    }
+                }
+
+                const finalTaxPayable = Math.max(0, Math.ceil(tax));
+                taxFromNetIncomeSpan.textContent = formatNumber(finalTaxPayable);
+                
+                // Calculate final tax due (or refund)
+                const finalTax = finalTaxPayable - withholdingTax;
+                finalTaxSpan.textContent = formatNumber(finalTax);
+            };
+
+            // Event listener for spouse percentage input
+            userIncomePercentageInput.addEventListener('input', () => {
+                const userPercentage = parseFloat(userIncomePercentageInput.value) || 0;
+                spouseIncomePercentageInput.value = 100 - userPercentage;
+            });
+            
+            // Event listener for expense type checkboxes
+            expense60PercentCheckbox.addEventListener('change', () => {
+                if (expense60PercentCheckbox.checked) {
+                    expenseActualCheckbox.checked = false;
+                    actualExpenseDetailsDiv.classList.add('hidden');
+                }
+                calculateAll();
+            });
+
+            expenseActualCheckbox.addEventListener('change', () => {
+                if (expenseActualCheckbox.checked) {
+                    expense60PercentCheckbox.checked = false;
+                    actualExpenseDetailsDiv.classList.remove('hidden');
+                } else {
+                    actualExpenseDetailsDiv.classList.add('hidden');
+                }
+                calculateAll();
+            });
+
+            // Event listener for real estate deduction type radios
+            realEstateLegacyRadio.addEventListener('change', () => {
+                if (realEstateLegacyRadio.checked) {
+                    realEstateLegacyDetailsDiv.classList.remove('hidden');
+                    realEstateTradeDetailsDiv.classList.add('hidden');
+                }
+                calculateAll();
+            });
+
+            realEstateTradeRadio.addEventListener('change', () => {
+                if (realEstateTradeRadio.checked) {
+                    realEstateTradeDetailsDiv.classList.remove('hidden');
+                    realEstateLegacyDetailsDiv.classList.add('hidden');
+                }
+                calculateAll();
+            });
+
+            // Event listener for real estate trade deduction radios
+            realEstateTradePercentageRadio.addEventListener('change', calculateAll);
+            realEstateTradeActualRadio.addEventListener('change', calculateAll);
+
+            // Event listener for spouse allowance checkbox
+            spouseAllowanceCheckbox.addEventListener('change', calculateAll);
+
+            // Add event listeners to all number inputs and checkboxes for live calculation
+            inputs.forEach(input => {
+                input.addEventListener('input', calculateAll);
+            });
+            
+            // Initial calculation on page load
+            calculateAll();
+        });
+    </script>
+</body>
+</html>
